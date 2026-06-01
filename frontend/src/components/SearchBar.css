@@ -1,0 +1,80 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 6px 6px 6px 8px;
+  gap: 0;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  transition: box-shadow var(--transition), border-color var(--transition);
+  max-width: 800px;
+}
+.search-bar:focus-within {
+  border-color: rgba(232,160,32,0.4);
+  box-shadow: 0 8px 40px rgba(232,160,32,0.15);
+}
+.search-bar--compact {
+  border-radius: var(--radius-md);
+  padding: 4px 4px 4px 8px;
+}
+
+.search-bar__field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.search-bar__icon {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.search-bar__input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-size: 0.88rem;
+  font-family: inherit;
+  min-width: 100px;
+}
+.search-bar__input::placeholder { color: var(--muted); }
+.search-bar__input option { background: var(--surface); color: var(--white); }
+.search-bar__input::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+.search-bar__divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.search-bar__btn {
+  border-radius: calc(var(--radius-lg) - 6px);
+  padding: 12px 24px;
+  flex-shrink: 0;
+  font-size: 0.88rem;
+}
+.search-bar--compact .search-bar__btn {
+  border-radius: calc(var(--radius-md) - 4px);
+  padding: 10px 20px;
+}
+
+@media (max-width: 640px) {
+  .search-bar {
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    padding: 8px;
+    gap: 0;
+    align-items: stretch;
+  }
+  .search-bar__divider { width: 100%; height: 1px; }
+  .search-bar__btn { border-radius: var(--radius-sm); margin-top: 4px; }
+}

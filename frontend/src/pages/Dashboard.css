@@ -1,0 +1,108 @@
+.dashboard-page { display: flex; flex-direction: column; min-height: 100vh; }
+.dashboard-main { flex: 1; padding: 100px 0 64px; }
+
+.dash-greeting {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.dash-greeting__name { margin-top: 8px; }
+.dash-greeting__actions { display: flex; gap: 12px; flex-shrink: 0; align-items: center; }
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* Active rental */
+.dash-active {
+  background: var(--surface);
+  border: 1px solid rgba(232,160,32,0.25);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 40px;
+}
+.dash-active__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.dash-active__header h2 { margin-top: 6px; }
+.dash-active__card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.dash-active__car-img {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+.dash-active__car-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dash-active__car-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.dash-active__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.dash-active__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dash-active__meta-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.dash-active__total {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.dash-active__total span {
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-left: 6px;
+}
+
+/* History */
+.dash-history { margin-bottom: 40px; }
+.dash-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.dash-section-header h2 { margin-top: 6px; }
+
+@media (max-width: 1024px) {
+  .dash-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .dash-greeting { flex-direction: column; }
+  .dash-active__card { grid-template-columns: 1fr; }
+  .dash-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .dash-stats { grid-template-columns: 1fr; }
+  .dash-active__meta { grid-template-columns: 1fr; }
+}

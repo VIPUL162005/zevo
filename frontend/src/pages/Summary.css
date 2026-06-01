@@ -1,0 +1,86 @@
+.summary-page { min-height: 100vh; background: var(--base-dark); }
+.summary-inner { padding: 88px 24px 64px; }
+
+.summary-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.summary-header h1 { margin-top: 8px; }
+
+.summary-body {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+.summary-left  { display: flex; flex-direction: column; gap: 24px; }
+.summary-right { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 0; }
+
+/* Order card */
+.order-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.order-card__img { aspect-ratio: 16/7; overflow: hidden; }
+.order-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.order-card__info { padding: 20px 24px; }
+.order-card__name { font-size: 1.3rem; font-weight: 700; margin: 8px 0 4px; }
+
+.order-card__dates {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--raised);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+.order-date-item { display: flex; flex-direction: column; gap: 3px; }
+.order-date-val { font-size: 0.95rem; font-weight: 700; color: var(--white); }
+.order-date-arrow { font-size: 1.2rem; color: var(--muted); flex-shrink: 0; }
+.order-date-item--days { margin-left: auto; }
+
+.summary-section { }
+
+/* T&C */
+.tandc-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  transition: border-color var(--transition);
+}
+.tandc-box--error { border-color: var(--danger); }
+.tandc-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.tandc-check {
+  width: 18px; height: 18px;
+  accent-color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.summary-secure {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .summary-body { grid-template-columns: 1fr; }
+  .summary-right { position: static; }
+}

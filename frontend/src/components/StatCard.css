@@ -1,0 +1,50 @@
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232,160,32,0.2);
+}
+.stat-card--accent {
+  border-color: rgba(232,160,32,0.3);
+  background: var(--amber-glow);
+}
+.stat-card__icon {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--raised);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.stat-card__body { flex: 1; }
+.stat-card__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  font-family: var(--font-display);
+}
+.stat-card--accent .stat-card__value { color: var(--amber); }
+.stat-card__label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 3px;
+}
+.stat-card__sub {
+  font-size: 0.75rem;
+  color: var(--success);
+  margin-top: 4px;
+}

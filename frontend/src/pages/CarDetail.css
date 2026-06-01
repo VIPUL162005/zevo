@@ -1,0 +1,191 @@
+.cardetail-page { display: flex; flex-direction: column; min-height: 100vh; }
+.cardetail-main { padding: 100px 24px 64px; }
+.cardetail-breadcrumb { margin-bottom: 24px; }
+
+/* ── GALLERY ──────────────────────────────────────────────────── */
+.gallery { margin-bottom: 48px; }
+.gallery__main {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 21/9;
+  background: var(--raised);
+  margin-bottom: 12px;
+}
+.gallery__main-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+.gallery__avail {
+  position: absolute;
+  top: 20px; right: 20px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.gallery__thumbs {
+  display: flex;
+  gap: 10px;
+}
+.gallery__thumb {
+  width: 120px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0.5;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+.gallery__thumb:hover { opacity: 0.8; }
+.gallery__thumb--active { opacity: 1; border-color: var(--amber); }
+
+/* ── TWO-COLUMN BODY ──────────────────────────────────────────── */
+.cardetail-body {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  align-items: start;
+}
+.cardetail-left { display: flex; flex-direction: column; gap: 40px; }
+
+.cardetail-title-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.cardetail-name { margin: 10px 0 12px; }
+.cardetail-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.cardetail-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-top: -20px;
+}
+
+/* Spec table */
+.spec-table { }
+.spec-table__title { margin-bottom: 16px; }
+.spec-table__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.spec-table__row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.spec-table__row:nth-child(even) { border-right: none; }
+.spec-table__row:nth-last-child(-n+2) { border-bottom: none; }
+.spec-table__label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.spec-table__value { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+
+/* Reviews */
+.reviews__title { margin-bottom: 16px; }
+.reviews__list { display: flex; flex-direction: column; gap: 14px; }
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.review-card__avatar {
+  width: 36px; height: 36px;
+  background: var(--amber-glow);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.review-card__author { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+.review-card__stars { display: flex; gap: 2px; margin-left: auto; }
+.review-card__text { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+/* ── BOOKING PANEL ────────────────────────────────────────────── */
+.cardetail-booking-panel { position: sticky; top: 88px; }
+.booking-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.booking-panel__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.booking-panel__amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--amber);
+  font-family: var(--font-display);
+}
+.booking-panel__specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.booking-panel__spec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--raised);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.booking-panel__note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.booking-panel__trust {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.booking-panel__trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .cardetail-body { grid-template-columns: 1fr; }
+  .cardetail-booking-panel { position: static; }
+  .gallery__main { aspect-ratio: 16/9; }
+  .gallery__thumbs { overflow-x: auto; }
+}
+@media (max-width: 560px) {
+  .spec-table__grid { grid-template-columns: 1fr; }
+  .spec-table__row { border-right: none; }
+  .spec-table__row:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .spec-table__row:last-child { border-bottom: none; }
+}
