@@ -21,8 +21,9 @@ export default function Cars() {
   const [seats,    setSeats]    = useState('Any');
   const [maxPrice, setMaxPrice] = useState(8000);
   const [avail,    setAvail]    = useState(false);
-  const [sort,     setSort]     = useState('recommended');
-  const [sideOpen, setSideOpen] = useState(false);
+  const [sort,       setSort]       = useState('recommended');
+  const [sideOpen,   setSideOpen]   = useState(false);   // mobile drawer
+  const [filtersOpen, setFiltersOpen] = useState(true);  // desktop collapse
 
   const filtered = useMemo(() => {
     let list = [...CARS];
@@ -60,13 +61,21 @@ export default function Cars() {
         </div>
       </div>
 
-      <div className="container cars-layout">
+      <div className={`container cars-layout ${filtersOpen ? '' : 'cars-layout--collapsed'}`}>
 
         {/* ── SIDEBAR ──────────────────────────────────────────── */}
-        <aside className={`cars-sidebar ${sideOpen ? 'cars-sidebar--open' : ''}`}>
+        <aside className={`cars-sidebar ${sideOpen ? 'cars-sidebar--open' : ''} ${filtersOpen ? '' : 'cars-sidebar--collapsed'}`}>
           <div className="sidebar-header">
             <span className="label-caps">Filters</span>
-            <button className="btn btn-ghost btn-sm" onClick={resetFilters}>Reset</button>
+            <div className="sidebar-header-actions">
+              <button className="btn btn-ghost btn-sm" onClick={resetFilters}>Reset</button>
+              {/* Close button — mobile */}
+              <button
+                className="btn btn-ghost btn-sm sidebar-close-btn"
+                onClick={() => setSideOpen(false)}
+                aria-label="Close filters"
+              >✕</button>
+            </div>
           </div>
 
           {/* Car type */}
@@ -156,7 +165,19 @@ export default function Cars() {
         <div className="cars-grid-wrap">
           {/* Sort bar */}
           <div className="sort-bar">
-            <span className="text-muted text-sm">{filtered.length} vehicle{filtered.length !== 1 ? 's' : ''} found</span>
+            <div className="sort-bar__left">
+              {/* Desktop collapse toggle */}
+              <button
+                id="filter-toggle-desktop"
+                className="btn btn-outline btn-sm"
+                onClick={() => setFiltersOpen(o => !o)}
+                aria-label={filtersOpen ? 'Hide filters' : 'Show filters'}
+              >
+                <span className="filter-toggle-icon">{filtersOpen ? '◀' : '▶'}</span>
+                {filtersOpen ? 'Hide filters' : 'Show filters'}
+              </button>
+              <span className="text-muted text-sm">{filtered.length} vehicle{filtered.length !== 1 ? 's' : ''} found</span>
+            </div>
             <div className="sort-bar__right">
               {/* Mobile filter toggle */}
               <button className="btn btn-outline btn-sm filter-toggle" onClick={() => setSideOpen(o => !o)}>
